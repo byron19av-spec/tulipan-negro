@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08070a">
+<title>Para ti</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 38%,#211923 0,#0b090d 48%,#050507 100%);color:#f5edf2;font-family:Georgia,serif;overflow-x:hidden}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 34px;text-align:center;position:relative}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff9 99%,transparent),radial-gradient(1px 1px at 78% 22%,#fff8 99%,transparent),radial-gradient(1px 1px at 30% 72%,#fff7 99%,transparent),radial-gradient(1px 1px at 88% 80%,#fff8 99%,transparent),radial-gradient(1px 1px at 55% 12%,#fff6 99%,transparent);opacity:.6}
+.kicker{font:10px/1.6 Arial,sans-serif;letter-spacing:.38em;text-transform:uppercase;color:#bda8b9;margin-bottom:18px}
+h1{font-weight:400;font-size:clamp(25px,7vw,37px);line-height:1.25;margin:0 0 14px}
+.intro{font:14px/1.7 Arial,sans-serif;color:#c4b9c2;max-width:290px;margin:0 auto 28px}
+button{border:1px solid #a78b9f;background:linear-gradient(135deg,#382738,#17121b);color:#fff;border-radius:999px;padding:14px 25px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 0 25px #b18aa522}
+button:active{transform:scale(.98)}
+#gift{display:none;width:100%;max-width:420px;animation:appear 1.2s ease both}
+#gift.show{display:block}
+.flower-wrap{height:330px;display:flex;align-items:center;justify-content:center;position:relative;margin:0 auto 4px}
+.glow{position:absolute;width:210px;height:210px;border-radius:50%;background:#9b6b9b;filter:blur(75px);opacity:.18}
+svg{width:min(88vw,340px);height:320px;overflow:visible;filter:drop-shadow(0 18px 24px #0009)}
+.petal{transform-box:fill-box;transform-origin:50% 100%;animation:bloom 2.5s cubic-bezier(.2,.8,.2,1) both}
+.p1{animation-delay:.25s}.p2{animation-delay:.45s}.p3{animation-delay:.65s}.p4{animation-delay:.85s}.p5{animation-delay:1.05s}
+.stem{stroke-dasharray:260;stroke-dashoffset:260;animation:draw 2.3s .1s ease forwards}
+.leaf{transform-box:fill-box;transform-origin:0% 100%;animation:leaf 1.5s 1.5s ease both}
+.message{font-size:clamp(21px,5.5vw,28px);line-height:1.55;font-weight:400;max-width:340px;margin:12px auto 18px;color:#f4eaf1;text-shadow:0 2px 22px #d5a6d333}
+.small{font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#aa98a8;margin-bottom:16px}
+.player{width:min(100%,350px);margin:14px auto 0;border-radius:13px;overflow:hidden}
+.player iframe{width:100%;height:80px;border:0}
+.note{font:11px/1.6 Arial,sans-serif;color:#948794;margin-top:12px}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bloom{from{opacity:0;transform:scale(.12) rotate(-9deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes leaf{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0ms!important}}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="kicker">Una pequeña sorpresa</div>
+  <h1>Hay algo que quiero mostrarte</h1>
+  <p class="intro">A veces, lo más especial no se descubre a primera vista…</p>
+  <button id="open">Descubrir</button>
+
+  <section id="gift" aria-live="polite">
+    <div class="flower-wrap">
+      <div class="glow"></div>
+      <svg viewBox="0 0 340 330" role="img" aria-label="Un tulipán negro floreciendo">
+        <defs>
+          <linearGradient id="stem" x1="0" x2="1"><stop stop-color="#172d24"/><stop offset=".5" stop-color="#55745a"/><stop offset="1" stop-color="#14251f"/></linearGradient>
+          <linearGradient id="black" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#514052"/><stop offset=".28" stop-color="#17121b"/><stop offset=".68" stop-color="#050507"/><stop offset="1" stop-color="#332334"/></linearGradient>
+          <linearGradient id="black2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#08070b"/><stop offset=".5" stop-color="#302334"/><stop offset="1" stop-color="#09070b"/></linearGradient>
+          <linearGradient id="leaf" x1="0" x2="1"><stop stop-color="#14251e"/><stop offset=".5" stop-color="#607b5d"/><stop offset="1" stop-color="#17251d"/></linearGradient>
+        </defs>
+        <path class="stem" d="M170 165 C166 215 178 252 166 302" fill="none" stroke="url(#stem)" stroke-width="8" stroke-linecap="round"/>
+        <path class="leaf" d="M169 248 C126 207 92 222 105 250 C121 270 151 267 169 248Z" fill="url(#leaf)" stroke="#789078" stroke-opacity=".35"/>
+        <path class="leaf" d="M170 274 C201 231 239 232 236 256 C230 278 197 286 170 274Z" fill="url(#leaf)" stroke="#789078" stroke-opacity=".35" style="animation-delay:1.8s"/>
+        <g>
+          <path class="petal p1" d="M169 174 C125 143 111 91 133 43 C155 54 171 91 171 132 C178 84 197 48 218 39 C243 91 218 146 174 175Z" fill="url(#black)" stroke="#80657f" stroke-opacity=".55" stroke-width="1.5"/>
+          <path class="petal p2" d="M166 169 C103 157 82 117 95 72 C126 73 154 106 169 145Z" fill="url(#black2)" stroke="#72566f" stroke-opacity=".55"/>
+          <path class="petal p3" d="M176 169 C237 154 259 111 244 69 C216 72 188 107 174 145Z" fill="url(#black2)" stroke="#72566f" stroke-opacity=".55"/>
+          <path class="petal p4" d="M165 172 C135 134 139 82 163 28 C184 72 190 127 176 173Z" fill="url(#black)" stroke="#9a7c99" stroke-opacity=".6"/>
+          <path class="petal p5" d="M174 172 C188 129 205 91 224 82 C232 123 211 157 174 176Z" fill="#0a080d" stroke="#6f536d" stroke-opacity=".6"/>
+          <path d="M164 64 C169 91 169 122 169 147" stroke="#b19ab0" stroke-opacity=".22" stroke-width="2" fill="none"/>
+          <path d="M208 93 C194 116 183 139 177 158" stroke="#b19ab0" stroke-opacity=".16" stroke-width="2" fill="none"/>
+        </g>
+      </svg>
+    </div>
+    <div class="small">Para ti</div>
+    <p class="message">Hay colores que no se descubren a primera vista y personas cuya belleza tampoco.</p>
+    <div class="player">
+      <iframe src="https://open.spotify.com/embed/track/1KpLYVqnB135VCNbdLymNx?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <p class="note">Toca reproducir para escuchar Lovesong, de Adele.</p>
+  </section>
+</main>
+<script>
+document.getElementById('open').addEventListener('click',()=>{
+  document.getElementById('open').style.display='none';
+  document.querySelector('.kicker').style.display='none';
+  document.querySelector('h1').style.display='none';
+  document.querySelector('.intro').style.display='none';
+  document.getElementById('gift').classList.add('show');
+});
+</script>
+</body>
+</html>
